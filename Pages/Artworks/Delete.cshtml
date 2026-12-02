@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model ArtGalleryRazorRepository.Pages.Artworks.DeleteModel
+@{
+    ViewData["Title"] = "Delete Artwork";
+}
+
+<h2>Delete Artwork</h2>
+<div class="alert alert-danger mt-3">
+    Are you sure you want to permanently remove this artwork and its uploaded image asset?
+</div>
+
+<dl class="row col-md-6">
+    <dt class="col-sm-4">Title</dt>
+    <dd class="col-sm-8">@Model.Artwork.Title</dd>
+
+    <dt class="col-sm-4">Artist Name</dt>
+    <dd class="col-sm-8">@Model.Artwork.ArtistName</dd>
+
+    <dt class="col-sm-4">Medium</dt>
+    <dd class="col-sm-8">@Model.Artwork.Medium</dd>
+
+    <dt class="col-sm-4">Price</dt>
+    <dd class="col-sm-8">$@Model.Artwork.Price.ToString("F2")</dd>
+
+    <dt class="col-sm-4">Status</dt>
+    <dd class="col-sm-8">@Model.Artwork.Status</dd>
+</dl>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
